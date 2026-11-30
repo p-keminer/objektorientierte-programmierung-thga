@@ -1,12 +1,11 @@
-//
-// Created by pkemi on 30.11.2026.
-//
-
 #ifndef OOP_HAUSAUFGABE_REIHENSCHALTUNG_H
 #define OOP_HAUSAUFGABE_REIHENSCHALTUNG_H
 
+#include "widerstandsnetzwerke/schaltungen/Schaltung.h"
 
-class Reihenschaltung {
+class Reihenschaltung : public Schaltung {
+    CComplex impedanz(double frequenz) override;
+    double strom(double u_eff, double frequenz) override;
 };
 
 

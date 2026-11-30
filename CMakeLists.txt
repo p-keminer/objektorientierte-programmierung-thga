@@ -70,8 +70,20 @@ add_library(widerstandsnetzwerke STATIC
 target_include_directories(widerstandsnetzwerke PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/incl")
 
 add_executable(main_bauteile src/widerstandsnetzwerke/bauteile/main_bauteile.cpp)
-target_link_libraries(main_bauteile PRIVATE widerstandsnetzwerke)
-target_link_libraries(main_bauteile PRIVATE komplexe_zahlen)
+target_link_libraries(main_bauteile PRIVATE widerstandsnetzwerke komplexe_zahlen schaltungen)
+
+
+add_library(schaltungen STATIC
+        src/widerstandsnetzwerke/schaltungen/Schaltung.cpp
+        src/widerstandsnetzwerke/schaltungen/Parallelschaltung.cpp
+        src/widerstandsnetzwerke/schaltungen/Reihenschaltung.cpp
+        incl/widerstandsnetzwerke/schaltungen/Schaltung.h
+        incl/widerstandsnetzwerke/schaltungen/Parallelschaltung.h
+        incl/widerstandsnetzwerke/schaltungen/Reihenschaltung.h)
+target_include_directories(schaltungen PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/incl")
+
+add_executable(main_schaltungen src/widerstandsnetzwerke/schaltungen/main_schaltungen.cpp)
+target_link_libraries(main_schaltungen PRIVATE widerstandsnetzwerke komplexe_zahlen schaltungen)
 
 
 
@@ -79,6 +91,9 @@ add_custom_target(run_all
         COMMAND "$<TARGET_FILE:main_kontoverwaltung>"
         COMMAND "$<TARGET_FILE:main_CComplex>"
         COMMAND "$<TARGET_FILE:main_funktionstemplates>"
+        COMMAND "$<TARGET_FILE:main_bauteile>"
+        COMMAND "$<TARGET_FILE:main_schaltungen>"
         DEPENDS main_kontoverwaltung main_CComplex main_funktionstemplates
+                main_bauteile main_schaltungen
         VERBATIM
 )

@@ -13,19 +13,21 @@ const auto NAN_ = std::numeric_limits<double>::quiet_NaN();
 
 using std::string;
 
+class Schaltung;
+
 class Bauteil {
 private:
-
+    Schaltung* schaltung = nullptr;
 public:
-    virtual ~Bauteil() = default;
+    virtual ~Bauteil();
 
     double validiere_attribut(double attribut);
 
-
+    void setze_assoziation(Schaltung* schaltung);
     virtual CComplex impedanz(double frequenz=0) = 0;
     virtual double strom(double u_eff, double frequenz=0) = 0;
     virtual CComplex strom(const CComplex &u_complex, double frequenz) = 0;
-    virtual string toString() const = 0;
+    virtual string toString() const;
 };
 
 

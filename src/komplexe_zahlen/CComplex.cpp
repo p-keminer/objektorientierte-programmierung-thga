@@ -221,9 +221,8 @@ CComplex& CComplex::operator-=(const CComplex &rechts) {
 
 CComplex operator*(const CComplex &links, const CComplex &rechts) {
     return {
-        links.betrag * rechts.betrag,
-        links.phase + rechts.phase,
-        false
+        links.real * rechts.real - links.imaginaer * rechts.imaginaer,
+        links.real * rechts.imaginaer + links.imaginaer * rechts.real
     };
 }
 
@@ -235,11 +234,10 @@ CComplex& CComplex::operator*=(const CComplex &rechts) {
 
 CComplex operator/(const CComplex &links, const CComplex &rechts) {
     if (!rechts.real && !rechts.imaginaer) throw std::invalid_argument("Division durch 0 nicht definiert!");
-    return {
-        links.betrag / rechts.betrag,
-        links.phase - rechts.phase,
-        false
-    };
+    CComplex konjugiert(rechts.real, -rechts.imaginaer);
+    CComplex zaehler = links*konjugiert;
+    double nenner = rechts.real*rechts.real + rechts.imaginaer*rechts.imaginaer;
+    return zaehler * (1/nenner);
 }
 
 CComplex& CComplex::operator/=(const CComplex &rechts) {

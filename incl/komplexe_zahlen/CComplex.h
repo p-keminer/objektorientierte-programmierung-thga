@@ -73,6 +73,10 @@ public:
         return standardisiere(betrag, nachkommastellen);
     }
 
+    double get_betrag2() {
+        return betrag;
+    }
+
     double get_phase(const short nachkommastellen=6) const {
         return standardisiere(phase, nachkommastellen);
     }
