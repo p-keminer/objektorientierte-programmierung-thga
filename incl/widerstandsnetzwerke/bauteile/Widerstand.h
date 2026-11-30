@@ -1,0 +1,28 @@
+#ifndef OOP_HAUSAUFGABE_WIDERSTAND_H
+#define OOP_HAUSAUFGABE_WIDERSTAND_H
+
+#include <string>
+
+#include "Bauteil.h"
+
+using std::string;
+
+class Widerstand : public Bauteil {
+private:
+    double widerstand;
+
+public:
+    Widerstand(double widerstand);
+
+    void set_widerstand(double widerstand);
+
+    double get_widerstand() const {
+        return widerstand;
+    }
+
+    double strom(double u_eff, double frequenz=0) override;
+    string toString() const override;
+};
+
+
+#endif //OOP_HAUSAUFGABE_WIDERSTAND_H

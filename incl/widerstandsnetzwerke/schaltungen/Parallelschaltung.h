@@ -1,0 +1,13 @@
+//
+// Created by pkemi on 30.11.2026.
+//
+
+#ifndef OOP_HAUSAUFGABE_PARALLELSCHALTUNG_H
+#define OOP_HAUSAUFGABE_PARALLELSCHALTUNG_H
+
+
+class Parallelschaltung {
+};
+
+
+#endif //OOP_HAUSAUFGABE_PARALLELSCHALTUNG_H
