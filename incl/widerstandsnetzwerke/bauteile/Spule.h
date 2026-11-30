@@ -19,7 +19,11 @@ public:
         return induktivitaet;
     }
 
+    CComplex impedanz(double frequenz);
+
     double strom(double u_eff, double frequenz) override;
+    CComplex strom(const CComplex &u_complex, double frequenz);
+
     string toString() const override;
 };
 

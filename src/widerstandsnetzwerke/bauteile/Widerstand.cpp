@@ -1,4 +1,5 @@
 #include "widerstandsnetzwerke/bauteile/Widerstand.h"
+#include "komplexe_zahlen/CComplex.h"
 
 #include <sstream>
 
@@ -15,11 +16,17 @@ void Widerstand::set_widerstand(const double widerstand) {
     this->widerstand = validiere_attribut(widerstand);
 }
 
+CComplex Widerstand::impedanz(const double frequenz) {
+    return widerstand;
+}
 
 double Widerstand::strom(const double u_eff, const double frequenz){
     return u_eff / widerstand;
 }
 
+CComplex Widerstand::strom(const CComplex &u_complex, double frequenz) {
+    return u_complex / impedanz();
+}
 
 string Widerstand::toString() const{
     ostringstream stream;

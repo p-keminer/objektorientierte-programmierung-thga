@@ -20,7 +20,9 @@ public:
         return widerstand;
     }
 
+    CComplex impedanz(const double frequenz=0) override;
     double strom(double u_eff, double frequenz=0) override;
+    CComplex strom(const CComplex &u_complex, double frequenz);
     string toString() const override;
 };
 

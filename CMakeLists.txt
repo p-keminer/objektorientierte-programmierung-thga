@@ -71,6 +71,7 @@ target_include_directories(widerstandsnetzwerke PUBLIC "${CMAKE_CURRENT_SOURCE_D
 
 add_executable(main_bauteile src/widerstandsnetzwerke/bauteile/main_bauteile.cpp)
 target_link_libraries(main_bauteile PRIVATE widerstandsnetzwerke)
+target_link_libraries(main_bauteile PRIVATE komplexe_zahlen)
 
 
 

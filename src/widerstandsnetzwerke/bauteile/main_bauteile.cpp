@@ -1,7 +1,7 @@
 #include <iostream>
 #include <iomanip>
 #include <vector>
-#include <numeric>
+
 
 #include "widerstandsnetzwerke/bauteile/Kondensator.h"
 #include "widerstandsnetzwerke/bauteile/Spule.h"
@@ -95,4 +95,60 @@ int main(){
     cout << "Widerstand: " << r.strom(0, 0) << " A\n";
     cout << "Kondensator: " << c.strom(0, 0) << " A\n";
     cout << "Spule: " << s.strom(0, 0) << " A\n";
+
+    cout << "\nKomplexe Impedanz\n------------------\n";
+
+    for (auto b : bauteile) {
+        cout << b->toString() << " : "
+             << b->impedanz(50) << " Ohm\n";
+    }
+
+    cout << "\nKomplexer Strom (10 + 0j V)\n---------------------------\n";
+
+    CComplex u1{10, 0};
+
+    for (auto b : bauteile) {
+        cout << b->toString() << " : "
+             << b->strom(u1, 50) << " A\n";
+    }
+
+    cout << "\nKomplexer Strom (10 + 5j V)\n---------------------------\n";
+
+    CComplex u2{10, 5};
+
+    for (auto b : bauteile) {
+        cout << b->toString() << " : "
+             << b->strom(u2, 50) << " A\n";
+    }
+
+    cout << "\nImpedanz bei 0 Hz\n------------------\n";
+
+    for (auto b : bauteile) {
+        cout << b->toString() << " : "
+             << b->impedanz(0) << " Ohm\n";
+    }
+
+    cout << "\nKomplexer Strom bei 0 Hz\n";
+    cout << "------------------------\n";
+
+    for (auto b : bauteile) {
+        cout << b->toString() << " : "
+             << b->strom(u1, 0) << " A\n";
+    }
+
+    cout << "\nKomplexer Strom bei 0 V\n-----------------------\n";
+
+    CComplex u0{0, 0};
+
+    for (auto b : bauteile) {
+        cout << b->toString() << " : "
+             << b->strom(u0, 50) << " A\n";
+    }
+
+    cout << "\nSpannung und Frequenz 0\n-----------------------\n";
+
+    for (auto b : bauteile) {
+        cout << b->toString() << " : "
+             << b->strom(u0, 0) << " A\n";
+    }
 }

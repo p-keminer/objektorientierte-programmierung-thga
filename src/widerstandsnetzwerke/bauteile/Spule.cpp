@@ -1,9 +1,9 @@
 #include "widerstandsnetzwerke/bauteile/Spule.h"
-
+#include "komplexe_zahlen/CComplex.h"
 
 #include <numbers>
 #include <sstream>
-#include <limits>
+
 
 using std::numbers::pi;
 using std::ostringstream;
@@ -14,17 +14,22 @@ Spule::Spule(const double induktivitaet)
     set_induktivitaet(induktivitaet);
 }
 
-
 void Spule::set_induktivitaet(const double induktivitaet) {
     this->induktivitaet = validiere_attribut(induktivitaet);
 }
 
+CComplex Spule::impedanz(const double frequenz) {
+    return CComplex{0,1} * (2*pi*frequenz*induktivitaet);
+}
 
 double Spule::strom(const double u_eff, const double frequenz){
-    if (!frequenz) {
-        return u_eff > 0 ? std::numeric_limits<double>::infinity() : std::numeric_limits<double>::quiet_NaN();
-    }
+    if (!frequenz) return u_eff > 0 ? INF : NAN_;
     return u_eff / (2*pi*frequenz*induktivitaet);
+}
+
+CComplex Spule::strom(const CComplex &u_complex, double frequenz) {
+    if (!frequenz) return  {NAN_, NAN_ };
+    return u_complex / impedanz(frequenz);
 }
 
 
