@@ -4,12 +4,34 @@
 #include <iostream>
 #include <cmath>
 #include <numbers>
+#include <fstream>
+#include <filesystem>
+#include <chrono>
+#include <ctime>
+#include <string>
+
+
+namespace fs = std::filesystem;
+namespace cl = std::chrono;
 
 using std::invalid_argument;
 using std::cout, std::endl;
 using std::isfinite;
 using std::sqrt, std::sin;
 using std::numbers::pi;
+using std::ofstream, std::ios, std::ostringstream;
+using fs::exists, fs::is_directory,
+      fs::create_directories, std::filesystem::is_regular_file,
+      fs::path;
+using cl::system_clock;
+using std::time_t, std::tm, std::localtime;
+using std::put_time;
+
+const path ROOT = OOP_PROJECT_ROOT;
+const path OUTPUT_MESSDATEN = ROOT / "output" / "messdaten";
+
+
+
 
 template<typename T>
 void Messung::validiere_attribut(T attribut) const {
@@ -108,6 +130,45 @@ void Messung::starte_messung() {
 
 }
 
+string Messung::erzeuge_dateiname() {
 
+    auto jetzt = system_clock::now();
+    time_t zeit = system_clock::to_time_t(jetzt);
+    tm* lokale_zeit = localtime(&zeit);
 
+    ostringstream stream;
+    stream << "Messung_";
+    stream << put_time(lokale_zeit, "%d.%m.%y_%H_%M_%S");
+    stream << ".csv";
+    return stream.str();
 
+}
+
+ofstream Messung::erstelle_datei(const string &dateiname) {
+    if (!exists(OUTPUT_MESSDATEN)) {
+        create_directories(OUTPUT_MESSDATEN);
+    }
+    path dateipfad = OUTPUT_MESSDATEN/dateiname;
+    if (exists(dateipfad) && is_regular_file(dateipfad)) throw invalid_argument("Datei schon vorhanden!");
+    return {dateipfad, ios::out};
+}
+
+void Messung::schreibe_messdaten(ofstream &datei) {
+    datei << "Zeit[s],Spannung[V],Strom[A]\n";
+    for (auto i = 0 ; i < zeit.size(); i++) {
+        datei << zeit[i] << "," << spannung[i] << "," << strom[i] << "\n";
+    }
+
+}
+
+string Messung::exportiere_csv() {
+    string dateiname = erzeuge_dateiname();
+    ofstream datei = erstelle_datei(dateiname);
+
+    if (!datei.is_open()) throw invalid_argument("Datei konnte nicht geöffnet werden!");
+    schreibe_messdaten(datei);
+    datei.close();
+    if (!datei.good()) throw invalid_argument("Schreiben in Datei fehlgeschlagen!");
+
+    return dateiname;
+}

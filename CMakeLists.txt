@@ -56,6 +56,9 @@ add_executable(main_funktionstemplates
 
 target_include_directories(main_funktionstemplates PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/incl")
 
+# widerstandsnetzwerke
+
+
 # widerstandsnetzwerke/bauteile/passiv
 
 add_library(bauteile_passiv STATIC
@@ -113,6 +116,9 @@ target_link_libraries(main_messungen PRIVATE messungen
                                              bauteile_passiv
                                              schaltungen
                                              komplexe_zahlen)
+
+target_compile_definitions(messungen PRIVATE
+        OOP_PROJECT_ROOT="${PROJECT_SOURCE_DIR}")
 
 
 add_custom_target(run_all

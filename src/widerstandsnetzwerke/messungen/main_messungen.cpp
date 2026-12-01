@@ -143,4 +143,26 @@ int main() {
         cout << "NaN als Samplingrate:\n";
         teste(quelle, r, numeric_limits<double>::quiet_NaN(), 20);
     }
+    {
+        cout << "\nCSV-Export\n----------------\n";
+
+        try {
+            Widerstand r(100);
+            Spannungsquelle quelle(10, 50, 0);
+
+            Messung messung(quelle, r);
+
+            string dateiname = messung.exportiere_csv();
+
+            cout << "Datei erfolgreich erstellt!\n";
+            cout << "Dateiname: " << dateiname << '\n';
+            cout << "Anzahl Samples: "
+                 << messung.get_anzahl_samples() << '\n';
+
+        } catch (const exception& e) {
+            cout << e.what() << '\n';
+        }
+    }
+
+    return 0;
 }

@@ -5,8 +5,17 @@
 #include "widerstandsnetzwerke/schaltungen/Schaltung.h"
 
 #include <vector>
+#include <fstream>
+#include <filesystem>
+#include <string>
+
+
+namespace fs = std::filesystem;
 
 using std::vector, std::tuple;
+using std::ofstream;
+using fs::path;
+using std::string;
 
 class Messung {
 
@@ -36,6 +45,11 @@ private:
     tuple<double,double,double> sammle_parameter();
 
     void starte_messung();
+
+    ofstream erstelle_datei(const string &dateiname);
+    string erzeuge_dateiname();
+    void schreibe_messdaten(ofstream &datei);
+
 public:
     Messung(Spannungsquelle &quelle, Bauteil &bauteil,
         double sampling_rate=0, int anzahl_samples=0);
@@ -60,6 +74,8 @@ public:
     const vector<double> &get_strom() const {
         return strom;
     }
+
+    string exportiere_csv();
 
 };
 
