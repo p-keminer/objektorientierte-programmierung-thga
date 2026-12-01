@@ -19,13 +19,23 @@ vector<Bauteil*>::iterator Schaltung::get_bauteil(const Bauteil* bauteil) {
     return find(bauteile, bauteil);
 }
 
+void Schaltung::verifiziere_zyklische_assoziation(Bauteil* bauteil) {
+    Bauteil* aktuell = this;
+
+    while (aktuell) {
+        if (aktuell == bauteil) throw invalid_argument("Zyklische Assoziation nicht erlaubt!");
+        aktuell = aktuell->schaltung;
+    }
+}
+
 void Schaltung::hinzufügen(Bauteil* bauteil) {
     if (!bauteil) throw invalid_argument("Ungueltiger Zeiger!");
-    if (bauteil==this) throw invalid_argument("Schaltung kann sich nciht selbst enthalten");
     if (get_bauteil(bauteil) != bauteile.end()) throw invalid_argument("Bauteil schon der Schaltung hinzugefuegt!");
+    if (bauteil->schaltung) throw std::invalid_argument("Bauteil schon in anderer Schaltung!");
+    verifiziere_zyklische_assoziation(bauteil);
 
-    bauteil->setze_assoziation(this);
     bauteile.push_back(bauteil);
+    bauteil->setze_assoziation(this);
 }
 
 void Schaltung::entfernen(Bauteil* bauteil) {
@@ -40,6 +50,16 @@ void Schaltung::entfernen(Bauteil* bauteil) {
 void Schaltung::aufloesen() {
     while (!bauteile.empty()) entfernen(bauteile.back());
 }
+
+bool Schaltung::existiert(Bauteil *bauteil) {
+    if (get_bauteil(bauteil) != bauteile.end()) return true;
+    return false;
+}
+
+double Schaltung::strom(double u_eff, double frequenz) {
+    return u_eff / impedanz(frequenz).get_betrag2();
+}
+
 
 CComplex Schaltung::strom(const CComplex &u_complex, double frequenz) {
     auto z = impedanz(frequenz);

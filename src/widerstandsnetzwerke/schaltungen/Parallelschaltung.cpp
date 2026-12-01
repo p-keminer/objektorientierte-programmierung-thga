@@ -15,7 +15,4 @@ CComplex Parallelschaltung::impedanz(double frequenz) {
     return admittanz_gesamt == 0 ? CComplex{INF, 0} : 1 / admittanz_gesamt;
 }
 
-double Parallelschaltung::strom(double u_eff, double frequenz) {
-    return u_eff / impedanz(frequenz).get_betrag2();
-}
 

@@ -3,7 +3,7 @@
 
 #include <string>
 
-#include "Bauteil.h"
+#include "widerstandsnetzwerke/bauteile/Bauteil.h"
 
 using std::string;
 

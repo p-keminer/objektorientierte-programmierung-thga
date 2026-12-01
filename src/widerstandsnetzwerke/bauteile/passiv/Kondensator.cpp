@@ -1,4 +1,4 @@
-#include "widerstandsnetzwerke/bauteile/Kondensator.h"
+#include "widerstandsnetzwerke/bauteile/passiv/Kondensator.h"
 #include "komplexe_zahlen/CComplex.h"
 
 #include <numbers>

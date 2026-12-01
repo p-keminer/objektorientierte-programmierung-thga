@@ -1,4 +1,4 @@
-#include "widerstandsnetzwerke/bauteile/Spule.h"
+#include "widerstandsnetzwerke/bauteile/passiv/Spule.h"
 #include "komplexe_zahlen/CComplex.h"
 
 #include <numbers>

@@ -4,8 +4,8 @@
 #include "widerstandsnetzwerke/schaltungen/Schaltung.h"
 
 class Parallelschaltung : public Schaltung {
+public:
     CComplex impedanz(double frequenz) override;
-    double strom(double u_eff, double frequenz) override;
 };
 
 

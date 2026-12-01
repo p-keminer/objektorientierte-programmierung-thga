@@ -14,8 +14,6 @@ CComplex Reihenschaltung::impedanz(double frequenz) {
     return impedanz_gesamt;
 }
 
-double Reihenschaltung::strom(double u_eff, double frequenz) {
-    return u_eff / impedanz(frequenz).get_betrag2();
-}
+
 
 

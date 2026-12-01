@@ -16,18 +16,23 @@ using std::string;
 class Schaltung;
 
 class Bauteil {
+    friend Schaltung;
 private:
     Schaltung* schaltung = nullptr;
+    void setze_assoziation(Schaltung* schaltung);
+
 public:
+    Bauteil() = default;
+    Bauteil(const Bauteil &anderes) = delete;
     virtual ~Bauteil();
 
     double validiere_attribut(double attribut);
-
-    void setze_assoziation(Schaltung* schaltung);
     virtual CComplex impedanz(double frequenz=0) = 0;
     virtual double strom(double u_eff, double frequenz=0) = 0;
     virtual CComplex strom(const CComplex &u_complex, double frequenz) = 0;
     virtual string toString() const;
+
+    Bauteil& operator=(const Bauteil &anderes) = delete;
 };
 
 

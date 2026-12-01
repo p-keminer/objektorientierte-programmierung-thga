@@ -3,9 +3,9 @@
 #include <vector>
 
 
-#include "widerstandsnetzwerke/bauteile/Kondensator.h"
-#include "widerstandsnetzwerke/bauteile/Spule.h"
-#include "widerstandsnetzwerke/bauteile/Widerstand.h"
+#include "widerstandsnetzwerke/bauteile/passiv/Kondensator.h"
+#include "widerstandsnetzwerke/bauteile/passiv/Spule.h"
+#include "widerstandsnetzwerke/bauteile/passiv/Widerstand.h"
 
 using namespace std;
 

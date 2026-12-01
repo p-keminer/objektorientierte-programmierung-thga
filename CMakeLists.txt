@@ -56,22 +56,25 @@ add_executable(main_funktionstemplates
 
 target_include_directories(main_funktionstemplates PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/incl")
 
-# widerstandsnetzwerke
+# widerstandsnetzwerke/bauteile/passiv
 
-add_library(widerstandsnetzwerke STATIC
+add_library(bauteile_passiv STATIC
         src/widerstandsnetzwerke/bauteile/Bauteil.cpp
-        src/widerstandsnetzwerke/bauteile/Kondensator.cpp
-        src/widerstandsnetzwerke/bauteile/Spule.cpp
-        src/widerstandsnetzwerke/bauteile/Widerstand.cpp
+        src/widerstandsnetzwerke/bauteile/passiv/Kondensator.cpp
+        src/widerstandsnetzwerke/bauteile/passiv/Spule.cpp
+        src/widerstandsnetzwerke/bauteile/passiv/Widerstand.cpp
+        src/widerstandsnetzwerke/bauteile/aktiv/spannungsquelle.cpp
         incl/widerstandsnetzwerke/bauteile/Bauteil.h
-        incl/widerstandsnetzwerke/bauteile/Kondensator.h
-        incl/widerstandsnetzwerke/bauteile/Spule.h
-        incl/widerstandsnetzwerke/bauteile/Widerstand.h)
-target_include_directories(widerstandsnetzwerke PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/incl")
+        incl/widerstandsnetzwerke/bauteile/passiv/Kondensator.h
+        incl/widerstandsnetzwerke/bauteile/passiv/Spule.h
+        incl/widerstandsnetzwerke/bauteile/passiv/Widerstand.h
+        incl/widerstandsnetzwerke/bauteile/aktiv/spannungsquelle.h)
+target_include_directories(bauteile_passiv PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/incl")
 
-add_executable(main_bauteile src/widerstandsnetzwerke/bauteile/main_bauteile.cpp)
-target_link_libraries(main_bauteile PRIVATE widerstandsnetzwerke komplexe_zahlen schaltungen)
+add_executable(main_passive_bauteile src/widerstandsnetzwerke/bauteile/passiv/main_passive_bauteile.cpp)
+target_link_libraries(main_passive_bauteile PRIVATE bauteile_passiv komplexe_zahlen schaltungen)
 
+# widerstandsnetzwerke/schaltungen
 
 add_library(schaltungen STATIC
         src/widerstandsnetzwerke/schaltungen/Schaltung.cpp
@@ -83,7 +86,17 @@ add_library(schaltungen STATIC
 target_include_directories(schaltungen PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/incl")
 
 add_executable(main_schaltungen src/widerstandsnetzwerke/schaltungen/main_schaltungen.cpp)
-target_link_libraries(main_schaltungen PRIVATE widerstandsnetzwerke komplexe_zahlen schaltungen)
+target_link_libraries(main_schaltungen PRIVATE bauteile_passiv komplexe_zahlen schaltungen)
+
+# widerstandsnetzwerke/bauteile/aktiv
+
+add_library(bauteile_aktiv STATIC
+        src/widerstandsnetzwerke/bauteile/aktiv/Spannungsquelle.cpp
+        incl/widerstandsnetzwerke/bauteile/aktiv/Spannungsquelle.h)
+target_include_directories(bauteile_aktiv PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/incl")
+
+add_executable(main_bauteile_aktiv src/widerstandsnetzwerke/bauteile/aktiv/main_aktive_bauteile.cpp)
+target_link_libraries(main_bauteile_aktiv PRIVATE bauteile_aktiv)
 
 
 
@@ -91,9 +104,9 @@ add_custom_target(run_all
         COMMAND "$<TARGET_FILE:main_kontoverwaltung>"
         COMMAND "$<TARGET_FILE:main_CComplex>"
         COMMAND "$<TARGET_FILE:main_funktionstemplates>"
-        COMMAND "$<TARGET_FILE:main_bauteile>"
+        COMMAND "$<TARGET_FILE:main_passive_bauteile>"
         COMMAND "$<TARGET_FILE:main_schaltungen>"
         DEPENDS main_kontoverwaltung main_CComplex main_funktionstemplates
-                main_bauteile main_schaltungen
+                main_passive_bauteile main_schaltungen
         VERBATIM
 )

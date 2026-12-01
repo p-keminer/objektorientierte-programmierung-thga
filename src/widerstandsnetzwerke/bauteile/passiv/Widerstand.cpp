@@ -1,4 +1,4 @@
-#include "widerstandsnetzwerke/bauteile/Widerstand.h"
+#include "widerstandsnetzwerke/bauteile/passiv/Widerstand.h"
 #include "komplexe_zahlen/CComplex.h"
 
 #include <sstream>
