@@ -86,7 +86,9 @@ add_library(schaltungen STATIC
 target_include_directories(schaltungen PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/incl")
 
 add_executable(main_schaltungen src/widerstandsnetzwerke/schaltungen/main_schaltungen.cpp)
-target_link_libraries(main_schaltungen PRIVATE bauteile_passiv komplexe_zahlen schaltungen)
+target_link_libraries(main_schaltungen PRIVATE bauteile_passiv
+                                               komplexe_zahlen
+                                               schaltungen)
 
 # widerstandsnetzwerke/bauteile/aktiv
 
@@ -95,9 +97,22 @@ add_library(bauteile_aktiv STATIC
         incl/widerstandsnetzwerke/bauteile/aktiv/Spannungsquelle.h)
 target_include_directories(bauteile_aktiv PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/incl")
 
-add_executable(main_bauteile_aktiv src/widerstandsnetzwerke/bauteile/aktiv/main_aktive_bauteile.cpp)
-target_link_libraries(main_bauteile_aktiv PRIVATE bauteile_aktiv)
+add_executable(main_aktive_bauteile src/widerstandsnetzwerke/bauteile/aktiv/main_aktive_bauteile.cpp)
+target_link_libraries(main_aktive_bauteile PRIVATE bauteile_aktiv)
 
+# widerstandsnetzwerke/messungen
+
+add_library(messungen STATIC
+        src/widerstandsnetzwerke/messungen/Messung.cpp
+        incl/widerstandsnetzwerke/messungen/Messung.h)
+target_include_directories(messungen PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/incl")
+
+add_executable(main_messungen src/widerstandsnetzwerke/messungen/main_messungen.cpp)
+target_link_libraries(main_messungen PRIVATE messungen
+                                             bauteile_aktiv
+                                             bauteile_passiv
+                                             schaltungen
+                                             komplexe_zahlen)
 
 
 add_custom_target(run_all
@@ -106,7 +121,8 @@ add_custom_target(run_all
         COMMAND "$<TARGET_FILE:main_funktionstemplates>"
         COMMAND "$<TARGET_FILE:main_passive_bauteile>"
         COMMAND "$<TARGET_FILE:main_schaltungen>"
+        COMMAND "$<TARGET_FILE:main_aktive_bauteile>"
         DEPENDS main_kontoverwaltung main_CComplex main_funktionstemplates
-                main_passive_bauteile main_schaltungen
+                main_passive_bauteile main_schaltungen main_aktive_bauteile
         VERBATIM
 )
