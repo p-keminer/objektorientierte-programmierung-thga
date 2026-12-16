@@ -145,8 +145,21 @@ if(TARGET Qt6::Widgets)
                                            schaltungen
                                            messungen
                                            komplexe_zahlen)
+
+
+# schachbrettmuster
+
+add_library(schachbrettmuster STATIC
+            src/Schachbrettmuster/Schachbrett.cpp
+            incl/Schachbrettmuster/Schachbrett.h)
+target_include_directories(schachbrettmuster PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/incl")
+target_link_libraries(schachbrettmuster PUBLIC Qt6::Widgets)
+
+add_executable(main_schachbrett src/Schachbrettmuster/main_schachbrett.cpp)
+target_link_libraries(main_schachbrett PRIVATE schachbrettmuster)
+
 else()
-    message(STATUS "Qt 6 Widgets nicht gefunden. Das Target main_widerstandsnetzwerke ist nicht verfuegbar.")
+message(STATUS "Qt 6 Widgets nicht gefunden. Targets main_widerstandsnetzwerke und main_schachbrett sind nicht verfuegbar.")
 endif()
 
 add_custom_target(run_all
