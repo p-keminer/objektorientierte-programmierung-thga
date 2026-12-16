@@ -33,3 +33,7 @@ Messungsfenster::Messungsfenster()
 Messungsfenster::~Messungsfenster() {
     delete ui;
 }
+
+Diagramm &Messungsfenster::get_diagramm() {
+    return *ui->diagram;
+}

@@ -6,9 +6,12 @@
 #include <QObject>
 
 
+
 namespace Ui {
     class Messungsfenster;
 }
+
+class Diagramm;
 
 class Messungsfenster : public QMainWindow {
     Q_OBJECT
@@ -17,11 +20,14 @@ private:
 
 
     void init_signals_and_slots();
-    void sende_werte();
+
 
 public:
     Messungsfenster();
     ~Messungsfenster() override;
+
+    void sende_werte();
+    Diagramm &get_diagramm();
 
 signals:
     void werte_geaendert(double amplitude, double frequenz, double phase, int samplingrate, int samples);

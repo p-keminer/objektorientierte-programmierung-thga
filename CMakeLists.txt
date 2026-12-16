@@ -139,7 +139,12 @@ if(TARGET Qt6::Widgets)
     add_executable(main_gui src/widerstandsnetzwerke/gui/main_gui.cpp
                             assets/resources.qrc)
     set_target_properties(main_gui PROPERTIES AUTORCC ON)
-    target_link_libraries(main_gui PRIVATE gui)
+    target_link_libraries(main_gui PRIVATE gui
+                                           bauteile_passiv
+                                           bauteile_aktiv
+                                           schaltungen
+                                           messungen
+                                           komplexe_zahlen)
 else()
     message(STATUS "Qt 6 Widgets nicht gefunden. Das Target main_gui ist nicht verfuegbar.")
 endif()

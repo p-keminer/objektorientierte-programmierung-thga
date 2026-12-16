@@ -54,6 +54,7 @@ public:
     Messung(Spannungsquelle &quelle, Bauteil &bauteil,
         double sampling_rate=0, int anzahl_samples=0);
 
+    tuple<vector<double>, vector<double>, vector<double>> sammle_vektoren();
 
     double get_sampling_rate() const {
         return sampling_rate;

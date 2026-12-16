@@ -120,6 +120,10 @@ tuple<double,double,double> Messung::sammle_parameter() {
     };
 }
 
+tuple<vector<double>, vector<double>, vector<double>> Messung::sammle_vektoren() {
+    return{std::move(zeit), std::move(spannung), std::move(strom)};
+}
+
 void Messung::starte_messung() {
     init_zeit();
     auto [i_effektiv, frequenz, phase_strom] = sammle_parameter();
