@@ -21,7 +21,7 @@ Objektorientierte Programmierung.
 
 
 ---
-**Stand: 26.11.2026** - In Bearbeitung
+**Stand: 16.12.2026** - In Bearbeitung
 
 </div>
 
@@ -42,11 +42,10 @@ Objektorientierte Programmierung.
 | CMake | Version `4.2` oder neuer | CMake 4.3.1 aus `CLion`                      |
 | Ninja | Build mit `-G Ninja` | Ninja 1.13.2 aus `CLion`                     |
 | CTest | Ausführen der automatisierten Tests | In `CMake` enthalten                         |
+| Qt Widgets | Qt 6 für die grafische Anwendung | Qt 6.12.0 für MinGW-w64 |
 
 
->Qt liefert in diesem Setup den MinGW-Compiler.
->Das Projekt verwendet bisher keine Qt-Bibliotheken und baut auch mit
->einem anderen C++20-fähigen Compiler.
+> Qt liefert in den MinGW-Compiler und Qt Widgets für die Hausaufgabe RLC-Netzwerke. CMake bietet `main_widerstandsnetzwerke` an, wenn Qt 6 Widgets verfügbar ist. Konsolenprogramme und Tests lassen sich ohne Qt bauen.
 
 ---
 
@@ -95,8 +94,31 @@ OOP/
 │   │   ├── CComplex.cpp
 │   │   ├── CComplexReader.cpp
 │   │   └── main_CComplex.cpp
-│   └── funktionstemplates/
-│       └── main_funktionstemplates.cpp
+│   ├── funktionstemplates/
+│   │   └── main_funktionstemplates.cpp
+│   └── widerstandsnetzwerke/
+│       ├── bauteile/
+│       │   ├── aktiv/
+│       │   │   ├── main_aktive_bauteile.cpp
+│       │   │   └── Spannungsquelle.cpp
+│       │   ├── passiv/
+│       │   │   ├── Kondensator.cpp
+│       │   │   ├── main_passive_bauteile.cpp
+│       │   │   ├── Spule.cpp
+│       │   │   └── Widerstand.cpp
+│       │   └── Bauteil.cpp
+│       ├── gui/
+│       │   ├── Diagramm.cpp
+│       │   └── Messungsfenster.cpp
+│       ├── messungen/
+│       │   ├── main_messungen.cpp
+│       │   └── Messung.cpp
+│       ├── schaltungen/
+│       │   ├── main_schaltungen.cpp
+│       │   ├── Parallelschaltung.cpp
+│       │   ├── Reihenschaltung.cpp
+│       │   └── Schaltung.cpp
+│       └── main_widerstandsnetzwerke.cpp
 ├── incl/
 │   ├── kontoverwaltung/
 │   │   ├── konten/
@@ -111,27 +133,189 @@ OOP/
 │   ├── komplexe_zahlen/
 │   │   ├── CComplex.h
 │   │   └── CComplexReader.h
-│   └── funktionstemplates/
-│       └── main_funktionstemplates.h
+│   ├── funktionstemplates/
+│   │   └── main_funktionstemplates.h
+│   └── widerstandsnetzwerke/
+│       ├── bauteile/
+│       │   ├── aktiv/
+│       │   │   └── Spannungsquelle.h
+│       │   ├── passiv/
+│       │   │   ├── Kondensator.h
+│       │   │   ├── Spule.h
+│       │   │   └── Widerstand.h
+│       │   └── Bauteil.h
+│       ├── gui/
+│       │   ├── Diagramm.h
+│       │   └── Messungsfenster.h
+│       ├── messungen/
+│       │   └── Messung.h
+│       └── schaltungen/
+│           ├── Parallelschaltung.h
+│           ├── Reihenschaltung.h
+│           └── Schaltung.h
 ├── tests/
+│   ├── kontoverwaltung/
+│   │   ├── test_CBankkunde.cpp
+│   │   ├── test_CGirokonto.cpp
+│   │   ├── test_CKonto.cpp
+│   │   ├── test_CKunde.cpp
+│   │   └── test_CSparbuch.cpp
 │   ├── komplexe_zahlen/
 │   │   ├── test_CComplex.cpp
 │   │   └── test_CComplexReader.cpp
-│   └── kontoverwaltung/
-│       ├── test_CBankkunde.cpp
-│       ├── test_CGirokonto.cpp
-│       ├── test_CKonto.cpp
-│       ├── test_CKunde.cpp
-│       └── test_CSparbuch.cpp
+│   └── widerstandsnetzwerke/
+│       └── bauteile/
+│           ├── aktiv/
+│           │   └── .gitkeep
+│           └── passiv/
+│               └── .gitkeep
+├── ui/
+│   ├── widerstandsnetzwerke/
+│   │   └── Messungsfenster.ui
+│   └── .gitkeep
+├── assets/
+│   ├── icon.png
+│   ├── resources.qrc
+│   ├── spin-down.png
+│   └── spin-up.png
+├── output/
+│   └── messdaten/
 ├── .gitignore
 ├── .gitlab-ci.yml
 ├── CMakeLists.txt
 └── README.md
 ```
 
+
 ---
 
 <a name="uml"></a>
+
+## UML-Klassendiagramm RLC-Netzwerke
+
+---
+
+```mermaid
+classDiagram
+    direction TB
+
+    class Bauteil {
+        <<abstract>>
+        +impedanz(double frequenz) CComplex*
+        +strom(double u_eff, double frequenz) double*
+        +strom(const CComplex& u_complex, double frequenz) CComplex*
+        +toString() string
+    }
+
+    class CComplex {
+        -double real
+        -double imaginaer
+        -double betrag
+        -double phase
+        +get_real(short nachkommastellen) double
+        +get_imaginaer(short nachkommastellen) double
+        +get_betrag2() double
+        +get_phase(short nachkommastellen) double
+    }
+
+    class Schaltung {
+        <<abstract>>
+        #vector~Bauteil*~ bauteile
+        +hinzufügen(Bauteil* bauteil) void
+        +entfernen(Bauteil* bauteil) void
+        +aufloesen() void
+        +existiert(Bauteil* bauteil) bool
+        +get_anzahl_bauteile() size_t
+    }
+
+    class Reihenschaltung {
+        +impedanz(double frequenz) CComplex
+    }
+
+    class Parallelschaltung {
+        +impedanz(double frequenz) CComplex
+    }
+
+    class Widerstand {
+        -double widerstand
+        +Widerstand(double widerstand)
+        +get_widerstand() double
+        +impedanz(double frequenz) CComplex
+    }
+
+    class Spule {
+        -double induktivitaet
+        +Spule(double induktivitaet)
+        +get_induktivitaet() double
+        +impedanz(double frequenz) CComplex
+    }
+
+    class Kondensator {
+        -double kapazitaet
+        +Kondensator(double kapazitaet)
+        +get_kapazitaet() double
+        +impedanz(double frequenz) CComplex
+    }
+
+    class Spannungsquelle {
+        -double amplitude
+        -double frequenz
+        -double phase
+        +get_spannung(double t) double
+        +get_effektivwert() double
+    }
+
+    class Messung {
+        -double sampling_rate
+        -int anzahl_samples
+        -vector~double~ zeit
+        -vector~double~ spannung
+        -vector~double~ strom
+        +sammle_vektoren()
+        +exportiere_csv() string
+    }
+
+    class QWidget {
+        <<Qt>>
+    }
+
+    class QMainWindow {
+        <<Qt>>
+    }
+
+    class Messungsfenster {
+        +sende_werte() void
+        +get_diagramm() Diagramm&
+        +werte_geaendert(amplitude, frequenz, phase, samplingrate, samples)
+    }
+
+    class Diagramm {
+        -vector~double~ zeit
+        -vector~double~ spannung
+        -vector~double~ strom
+        +set_messdaten(zeit, spannung, strom) void
+    }
+
+    Bauteil <|-- Schaltung
+    Bauteil <|-- Widerstand
+    Bauteil <|-- Spule
+    Bauteil <|-- Kondensator
+    Schaltung <|-- Reihenschaltung
+    Schaltung <|-- Parallelschaltung
+    Bauteil "0..*" --o "0..1" Schaltung : gehört zu
+    Messung "0..*" --> "1" Spannungsquelle : verwendet
+    Messung "0..*" --> "1" Bauteil : misst
+    Bauteil ..> CComplex : Impedanz und komplexer Strom
+    Messung ..> CComplex : nutzt Impedanzphase
+
+    QWidget <|-- QMainWindow
+    QWidget <|-- Diagramm
+    QMainWindow <|-- Messungsfenster
+    Messungsfenster "0..1" *-- "1" Diagramm : enthält
+```
+
+
+---
 
 ## UML-Klassendiagramm Komplexe Zahlen
 
