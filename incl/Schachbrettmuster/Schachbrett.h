@@ -6,10 +6,8 @@
 
 
 #define ARRAY array<array<bool,ANZAHL_FELDER>, ANZAHL_FELDER>
-#define RECHTECKBREITE (width() - ANZAHL_ABSTAENDE * ABSTAND) / double(ANZAHL_FELDER)
-#define RECHTECKHOEHE (height() - ANZAHL_ABSTAENDE * ABSTAND) / double(ANZAHL_FELDER)
 #define INAKTIV Qt::lightGray
-#define AKTIV Qt::green
+#define AKTIV Qt::black
 
 
 namespace {
@@ -27,13 +25,14 @@ private:
     int breite, hoehe;
     ARRAY brett{};
 
+    double rechteckbreite();
+    double rechteckhoehe();
+
     void init_fenster();
     void einfaerben(QPainter &painter, QColor color);
-
-
-    void paintEvent(QPaintEvent *event) override;
     void zeichne_rechteck(QPainter &painter, double x, double y);
 
+    void paintEvent(QPaintEvent *event) override;
     void mousePressEvent(QMouseEvent *event) override;
 
 public:
@@ -44,8 +43,6 @@ public:
     bool &get_feld(int reihe, int spalte);
 
     void toggle_feld(int reihe, int spalte);
-
-
 
 };
 

@@ -45,7 +45,7 @@ Objektorientierte Programmierung.
 | Qt Widgets | Qt 6 für die grafische Anwendung | Qt 6.12.0 für MinGW-w64 |
 
 
-> Qt liefert in den MinGW-Compiler und Qt Widgets für die Hausaufgabe RLC-Netzwerke. CMake bietet `main_widerstandsnetzwerke` an, wenn Qt 6 Widgets verfügbar ist. Konsolenprogramme und Tests lassen sich ohne Qt bauen.
+> Qt liefert den MinGW-Compiler und Qt Widgets für die Hausaufgabe RLC-Netzwerke. CMake bietet `main_widerstandsnetzwerke` an, wenn Qt 6 Widgets verfügbar ist. Konsolenprogramme und Tests lassen sich ohne Qt bauen.
 
 ---
 
@@ -96,29 +96,32 @@ OOP/
 │   │   └── main_CComplex.cpp
 │   ├── funktionstemplates/
 │   │   └── main_funktionstemplates.cpp
-│   └── widerstandsnetzwerke/
-│       ├── bauteile/
-│       │   ├── aktiv/
-│       │   │   ├── main_aktive_bauteile.cpp
-│       │   │   └── Spannungsquelle.cpp
-│       │   ├── passiv/
-│       │   │   ├── Kondensator.cpp
-│       │   │   ├── main_passive_bauteile.cpp
-│       │   │   ├── Spule.cpp
-│       │   │   └── Widerstand.cpp
-│       │   └── Bauteil.cpp
-│       ├── gui/
-│       │   ├── Diagramm.cpp
-│       │   └── Messungsfenster.cpp
-│       ├── messungen/
-│       │   ├── main_messungen.cpp
-│       │   └── Messung.cpp
-│       ├── schaltungen/
-│       │   ├── main_schaltungen.cpp
-│       │   ├── Parallelschaltung.cpp
-│       │   ├── Reihenschaltung.cpp
-│       │   └── Schaltung.cpp
-│       └── main_widerstandsnetzwerke.cpp
+│   ├── widerstandsnetzwerke/
+│   │   ├── bauteile/
+│   │   │   ├── aktiv/
+│   │   │   │   ├── main_aktive_bauteile.cpp
+│   │   │   │   └── Spannungsquelle.cpp
+│   │   │   ├── passiv/
+│   │   │   │   ├── Kondensator.cpp
+│   │   │   │   ├── main_passive_bauteile.cpp
+│   │   │   │   ├── Spule.cpp
+│   │   │   │   └── Widerstand.cpp
+│   │   │   └── Bauteil.cpp
+│   │   ├── gui/
+│   │   │   ├── Diagramm.cpp
+│   │   │   └── Messungsfenster.cpp
+│   │   ├── messungen/
+│   │   │   ├── main_messungen.cpp
+│   │   │   └── Messung.cpp
+│   │   ├── schaltungen/
+│   │   │   ├── main_schaltungen.cpp
+│   │   │   ├── Parallelschaltung.cpp
+│   │   │   ├── Reihenschaltung.cpp
+│   │   │   └── Schaltung.cpp
+│   │   └── main_widerstandsnetzwerke.cpp
+│   └── Schachbrettmuster/
+│       ├── main_schachbrett.cpp
+│       └── Schachbrett.cpp
 ├── incl/
 │   ├── kontoverwaltung/
 │   │   ├── konten/
@@ -135,24 +138,26 @@ OOP/
 │   │   └── CComplexReader.h
 │   ├── funktionstemplates/
 │   │   └── main_funktionstemplates.h
-│   └── widerstandsnetzwerke/
-│       ├── bauteile/
-│       │   ├── aktiv/
-│       │   │   └── Spannungsquelle.h
-│       │   ├── passiv/
-│       │   │   ├── Kondensator.h
-│       │   │   ├── Spule.h
-│       │   │   └── Widerstand.h
-│       │   └── Bauteil.h
-│       ├── gui/
-│       │   ├── Diagramm.h
-│       │   └── Messungsfenster.h
-│       ├── messungen/
-│       │   └── Messung.h
-│       └── schaltungen/
-│           ├── Parallelschaltung.h
-│           ├── Reihenschaltung.h
-│           └── Schaltung.h
+│   ├── widerstandsnetzwerke/
+│   │   ├── bauteile/
+│   │   │   ├── aktiv/
+│   │   │   │   └── Spannungsquelle.h
+│   │   │   ├── passiv/
+│   │   │   │   ├── Kondensator.h
+│   │   │   │   ├── Spule.h
+│   │   │   │   └── Widerstand.h
+│   │   │   └── Bauteil.h
+│   │   ├── gui/
+│   │   │   ├── Diagramm.h
+│   │   │   └── Messungsfenster.h
+│   │   ├── messungen/
+│   │   │   └── Messung.h
+│   │   └── schaltungen/
+│   │       ├── Parallelschaltung.h
+│   │       ├── Reihenschaltung.h
+│   │       └── Schaltung.h
+│   └── Schachbrettmuster/
+│       └── Schachbrett.h
 ├── tests/
 │   ├── kontoverwaltung/
 │   │   ├── test_CBankkunde.cpp
