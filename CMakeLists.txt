@@ -136,17 +136,17 @@ if(TARGET Qt6::Widgets)
             AUTOUIC_SEARCH_PATHS "${CMAKE_CURRENT_SOURCE_DIR}/ui/widerstandsnetzwerke")
     target_link_libraries(gui PUBLIC Qt6::Widgets)
 
-    add_executable(main_gui src/widerstandsnetzwerke/gui/main_gui.cpp
+    add_executable(main_widerstandsnetzwerke src/widerstandsnetzwerke/main_widerstandsnetzwerke.cpp
                             assets/resources.qrc)
-    set_target_properties(main_gui PROPERTIES AUTORCC ON)
-    target_link_libraries(main_gui PRIVATE gui
+    set_target_properties(main_widerstandsnetzwerke PROPERTIES AUTORCC ON)
+    target_link_libraries(main_widerstandsnetzwerke PRIVATE gui
                                            bauteile_passiv
                                            bauteile_aktiv
                                            schaltungen
                                            messungen
                                            komplexe_zahlen)
 else()
-    message(STATUS "Qt 6 Widgets nicht gefunden. Das Target main_gui ist nicht verfuegbar.")
+    message(STATUS "Qt 6 Widgets nicht gefunden. Das Target main_widerstandsnetzwerke ist nicht verfuegbar.")
 endif()
 
 add_custom_target(run_all

@@ -17,8 +17,6 @@ class Messungsfenster : public QMainWindow {
     Q_OBJECT
 private:
     Ui::Messungsfenster *ui;
-
-
     void init_signals_and_slots();
 
 

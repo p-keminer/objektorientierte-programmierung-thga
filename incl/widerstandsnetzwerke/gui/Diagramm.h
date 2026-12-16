@@ -41,8 +41,10 @@ class Diagramm : public QWidget {
     void zeichne_achse_und_grid(QPainter &painter, int x1, int y1, int x2, int y2, bool vertikal, bool links=true);
     void zeichne_koordinatensystem(QPainter &painter);
     void zeichne_kurven(QPainter &painter);
+    void zeichne_tooltip(int index, QMouseEvent *event);
 
     void paintEvent(QPaintEvent *event) override;
+    void mousePressEvent(QMouseEvent *event) override;
 public:
     Diagramm(QWidget *parent=nullptr);
 
