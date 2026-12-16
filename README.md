@@ -45,7 +45,7 @@ Objektorientierte Programmierung.
 | Qt Widgets | Qt 6 für die grafische Anwendung | Qt 6.12.0 für MinGW-w64 |
 
 
-> Qt liefert den MinGW-Compiler und Qt Widgets für die Hausaufgabe RLC-Netzwerke. CMake bietet `main_widerstandsnetzwerke` an, wenn Qt 6 Widgets verfügbar ist. Konsolenprogramme und Tests lassen sich ohne Qt bauen.
+> Qt liefert den MinGW-Compiler und Qt Widgets für die Hausaufgabe RLC-Netzwerke. CMake bietet `main_rlc_netzwerke` an, wenn Qt 6 Widgets verfügbar ist. Konsolenprogramme und Tests lassen sich ohne Qt bauen.
 
 ---
 
@@ -96,7 +96,7 @@ OOP/
 │   │   └── main_CComplex.cpp
 │   ├── funktionstemplates/
 │   │   └── main_funktionstemplates.cpp
-│   ├── widerstandsnetzwerke/
+│   ├── rlc-netzwerke/
 │   │   ├── bauteile/
 │   │   │   ├── aktiv/
 │   │   │   │   ├── main_aktive_bauteile.cpp
@@ -118,10 +118,23 @@ OOP/
 │   │   │   ├── Parallelschaltung.cpp
 │   │   │   ├── Reihenschaltung.cpp
 │   │   │   └── Schaltung.cpp
-│   │   └── main_widerstandsnetzwerke.cpp
-│   └── Schachbrettmuster/
-│       ├── main_schachbrett.cpp
-│       └── Schachbrett.cpp
+│   │   └── main_rlc_netzwerke.cpp
+│   ├── Schachbrettmuster/
+│   │   ├── main_schachbrett.cpp
+│   │   └── Schachbrett.cpp
+│   └── temperaturdifferenzsensor/
+│       ├── ThermometerObserver/
+│       │   ├── Beobachter.cpp
+│       │   ├── calarm.cpp
+│       │   ├── canzeige.cpp
+│       │   ├── ctemperaturfuehler.cpp
+│       │   ├── main.cpp
+│       │   └── Subjekt.cpp
+│       └── ThermometerSaS/
+│           ├── calarm.cpp
+│           ├── canzeige.cpp
+│           ├── ctemperaturfuehler.cpp
+│           └── main.cpp
 ├── incl/
 │   ├── kontoverwaltung/
 │   │   ├── konten/
@@ -138,7 +151,7 @@ OOP/
 │   │   └── CComplexReader.h
 │   ├── funktionstemplates/
 │   │   └── main_funktionstemplates.h
-│   ├── widerstandsnetzwerke/
+│   ├── rlc-netzwerke/
 │   │   ├── bauteile/
 │   │   │   ├── aktiv/
 │   │   │   │   └── Spannungsquelle.h
@@ -156,8 +169,19 @@ OOP/
 │   │       ├── Parallelschaltung.h
 │   │       ├── Reihenschaltung.h
 │   │       └── Schaltung.h
-│   └── Schachbrettmuster/
-│       └── Schachbrett.h
+│   ├── Schachbrettmuster/
+│   │   └── Schachbrett.h
+│   └── temperaturdifferenzsensor/
+│       ├── ThermometerObserver/
+│       │   ├── Beobachter.h
+│       │   ├── calarm.h
+│       │   ├── canzeige.h
+│       │   ├── ctemperaturfuehler.h
+│       │   └── Subjekt.h
+│       └── ThermometerSaS/
+│           ├── calarm.h
+│           ├── canzeige.h
+│           └── ctemperaturfuehler.h
 ├── tests/
 │   ├── kontoverwaltung/
 │   │   ├── test_CBankkunde.cpp
@@ -168,14 +192,14 @@ OOP/
 │   ├── komplexe_zahlen/
 │   │   ├── test_CComplex.cpp
 │   │   └── test_CComplexReader.cpp
-│   └── widerstandsnetzwerke/
+│   └── rlc-netzwerke/
 │       └── bauteile/
 │           ├── aktiv/
 │           │   └── .gitkeep
 │           └── passiv/
 │               └── .gitkeep
 ├── ui/
-│   ├── widerstandsnetzwerke/
+│   ├── rlc-netzwerke/
 │   │   └── Messungsfenster.ui
 │   └── .gitkeep
 ├── assets/
@@ -206,31 +230,30 @@ classDiagram
 
     class Bauteil {
         <<abstract>>
+        -Schaltung* schaltung
+        -setze_assoziation(Schaltung* schaltung) void
+        +Bauteil()
+        +~Bauteil()
+        +validiere_attribut(double attribut) double
         +impedanz(double frequenz) CComplex*
         +strom(double u_eff, double frequenz) double*
-        +strom(const CComplex& u_complex, double frequenz) CComplex*
+        +strom(const CComplex&, double frequenz) CComplex*
         +toString() string
-    }
-
-    class CComplex {
-        -double real
-        -double imaginaer
-        -double betrag
-        -double phase
-        +get_real(short nachkommastellen) double
-        +get_imaginaer(short nachkommastellen) double
-        +get_betrag2() double
-        +get_phase(short nachkommastellen) double
     }
 
     class Schaltung {
         <<abstract>>
         #vector~Bauteil*~ bauteile
+        -get_bauteil(const Bauteil* bauteil) iterator
+        -verifiziere_zyklische_assoziation(Bauteil* bauteil) void
+        +~Schaltung()
         +hinzufügen(Bauteil* bauteil) void
         +entfernen(Bauteil* bauteil) void
         +aufloesen() void
         +existiert(Bauteil* bauteil) bool
         +get_anzahl_bauteile() size_t
+        +strom(double u_eff, double frequenz) double
+        +strom(const CComplex&, double frequenz) CComplex
     }
 
     class Reihenschaltung {
@@ -244,30 +267,66 @@ classDiagram
     class Widerstand {
         -double widerstand
         +Widerstand(double widerstand)
+        +set_widerstand(double widerstand) void
         +get_widerstand() double
         +impedanz(double frequenz) CComplex
+        +strom(double u_eff, double frequenz) double
+        +strom(const CComplex&, double frequenz) CComplex
+        +toString() string
     }
 
     class Spule {
         -double induktivitaet
         +Spule(double induktivitaet)
+        +set_induktivitaet(double induktivitaet) void
         +get_induktivitaet() double
         +impedanz(double frequenz) CComplex
+        +strom(double u_eff, double frequenz) double
+        +strom(const CComplex&, double frequenz) CComplex
+        +toString() string
     }
 
     class Kondensator {
         -double kapazitaet
         +Kondensator(double kapazitaet)
+        +set_kapazitaet(double kapazitaet) void
         +get_kapazitaet() double
         +impedanz(double frequenz) CComplex
+        +strom(double u_eff, double frequenz) double
+        +strom(const CComplex&, double frequenz) CComplex
+        +toString() string
+    }
+
+    class CComplex {
+        -double real
+        -double imaginaer
+        -double betrag
+        -double phase
+        +CComplex(double x, double y, bool kartesisch)
+        +CComplex(double anderes)
+        +get_real(short nachkommastellen) double
+        +get_imaginaer(short nachkommastellen) double
+        +get_betrag(short nachkommastellen) double
+        +get_betrag2() double
+        +get_phase(short nachkommastellen) double
+        +operator+=(const CComplex& rechts) CComplex&
     }
 
     class Spannungsquelle {
         -double amplitude
         -double frequenz
         -double phase
+        -validiere_nan_inf(double attribut) void
+        +Spannungsquelle(double, double, double)
+        +set_amplitude(double amplitude) void
+        +set_frequenz(double frequenz) void
+        +set_phase(double phase) void
+        +get_amplitude() double
+        +get_frequenz() double
+        +get_phase() double
         +get_spannung(double t) double
         +get_effektivwert() double
+        +to_string() string
     }
 
     class Messung {
@@ -276,7 +335,26 @@ classDiagram
         -vector~double~ zeit
         -vector~double~ spannung
         -vector~double~ strom
-        +sammle_vektoren()
+        -validiere_attribut(T attribut) void
+        -verifiziere_fstheorem() void
+        -set_sampling_rate(double sampling_rate) void
+        -set_anzahl_samples(int anzahl_samples) void
+        -verifziere_profil_AC(double, int) bool
+        -init_zeit() void
+        -berechne_spannung(double zeitpunkt) void
+        -berechne_strom(double, double, double, double) void
+        -sammle_parameter() tuple
+        -starte_messung() void
+        -erstelle_datei(const string& dateiname) ofstream
+        -erzeuge_dateiname() string
+        -schreibe_messdaten(ofstream& datei) void
+        +Messung(Spannungsquelle&, Bauteil&, double, int)
+        +sammle_vektoren() tuple
+        +get_sampling_rate() double
+        +get_anzahl_samples() int
+        +get_zeit() const vector~double~&
+        +get_spannung() const vector~double~&
+        +get_strom() const vector~double~&
         +exportiere_csv() string
     }
 
@@ -288,17 +366,52 @@ classDiagram
         <<Qt>>
     }
 
+    class UiMessungsfenster["Ui::Messungsfenster"] {
+        <<generiert>>
+        +Diagramm* diagram
+        +setupUi(QMainWindow* fenster) void
+    }
+
     class Messungsfenster {
+        -init_signals_and_slots() void
+        +Messungsfenster()
+        +~Messungsfenster()
         +sende_werte() void
         +get_diagramm() Diagramm&
-        +werte_geaendert(amplitude, frequenz, phase, samplingrate, samples)
+        +werte_geaendert(double, double, double, int, int) void
     }
 
     class Diagramm {
+        -int hoehe
+        -int breite
+        -QPen stift_koordinatensystem
+        -QPen stift_gitter
+        -QPen stift_strom
+        -QPen stift_spannung
         -vector~double~ zeit
         -vector~double~ spannung
         -vector~double~ strom
-        +set_messdaten(zeit, spannung, strom) void
+        -double u_max
+        -double i_max
+        -set_geometrie() void
+        -get_abstand(int, int, int, int) pair
+        -init_stift(QPen&, const QColor&, int, Qt::PenStyle) void
+        -init_zeichengeraete() void
+        -transformiere_physisch_zu_pixel(const QPointF&, bool) QPointF
+        -zeichne_gitter(QPainter&, pair&) void
+        -zeichne_achse_und_grid(QPainter&, int, int, int, int, bool, bool) void
+        -zeichne_koordinatensystem(QPainter&) void
+        -zeichne_kurven(QPainter&) void
+        -zeichne_tooltip(int, QMouseEvent*) void
+        -paintEvent(QPaintEvent*) void
+        -mousePressEvent(QMouseEvent*) void
+        +Diagramm(QWidget* parent)
+        +set_messdaten(vector~double~&, vector~double~&, vector~double~&) void
+    }
+
+    class RlcStartprogramm["main_rlc_netzwerke.cpp"] {
+        <<artifact>>
+        +main(int argc, char** argv) int
     }
 
     Bauteil <|-- Schaltung
@@ -310,13 +423,32 @@ classDiagram
     Bauteil "0..*" --o "0..1" Schaltung : gehört zu
     Messung "0..*" --> "1" Spannungsquelle : verwendet
     Messung "0..*" --> "1" Bauteil : misst
+
     Bauteil ..> CComplex : Impedanz und komplexer Strom
-    Messung ..> CComplex : nutzt Impedanzphase
+    Schaltung ..> CComplex : berechnet Strom
+    Reihenschaltung ..> CComplex : summiert Impedanzen
+    Parallelschaltung ..> CComplex : summiert Admittanzen
+    Widerstand ..> CComplex
+    Spule ..> CComplex
+    Kondensator ..> CComplex
+    Messung ..> CComplex : liest die Impedanzphase
 
     QWidget <|-- QMainWindow
     QWidget <|-- Diagramm
     QMainWindow <|-- Messungsfenster
+    Messungsfenster "1" *-- "1" UiMessungsfenster : verwendet das Formular
     Messungsfenster "0..1" *-- "1" Diagramm : enthält
+    UiMessungsfenster --> Diagramm : diagram
+
+    RlcStartprogramm ..> Messungsfenster : verbindet das Signal
+    RlcStartprogramm ..> Messung : erzeugt Messdaten
+    RlcStartprogramm ..> Diagramm : übergibt Messdaten
+    RlcStartprogramm ..> Spannungsquelle
+    RlcStartprogramm ..> Reihenschaltung
+    RlcStartprogramm ..> Parallelschaltung
+    RlcStartprogramm ..> Widerstand
+    RlcStartprogramm ..> Spule
+    RlcStartprogramm ..> Kondensator
 ```
 
 
