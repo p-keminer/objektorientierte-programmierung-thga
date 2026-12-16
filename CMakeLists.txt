@@ -66,12 +66,10 @@ add_library(bauteile_passiv STATIC
         src/widerstandsnetzwerke/bauteile/passiv/Kondensator.cpp
         src/widerstandsnetzwerke/bauteile/passiv/Spule.cpp
         src/widerstandsnetzwerke/bauteile/passiv/Widerstand.cpp
-        src/widerstandsnetzwerke/bauteile/aktiv/spannungsquelle.cpp
         incl/widerstandsnetzwerke/bauteile/Bauteil.h
         incl/widerstandsnetzwerke/bauteile/passiv/Kondensator.h
         incl/widerstandsnetzwerke/bauteile/passiv/Spule.h
-        incl/widerstandsnetzwerke/bauteile/passiv/Widerstand.h
-        incl/widerstandsnetzwerke/bauteile/aktiv/spannungsquelle.h)
+        incl/widerstandsnetzwerke/bauteile/passiv/Widerstand.h)
 target_include_directories(bauteile_passiv PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/incl")
 
 add_executable(main_passive_bauteile src/widerstandsnetzwerke/bauteile/passiv/main_passive_bauteile.cpp)
@@ -120,6 +118,31 @@ target_link_libraries(main_messungen PRIVATE messungen
 target_compile_definitions(messungen PRIVATE
         OOP_PROJECT_ROOT="${PROJECT_SOURCE_DIR}")
 
+# Widerstandsnetzwerke / GUI
+
+find_package(Qt6 QUIET COMPONENTS Widgets)
+if(TARGET Qt6::Widgets)
+    add_library(gui STATIC
+            src/widerstandsnetzwerke/gui/Messungsfenster.cpp
+            src/widerstandsnetzwerke/gui/Diagramm.cpp
+            incl/widerstandsnetzwerke/gui/Messungsfenster.h
+            incl/widerstandsnetzwerke/gui/Diagramm.h
+            ui/widerstandsnetzwerke/Messungsfenster.ui
+            )
+    target_include_directories(gui PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/incl")
+    set_target_properties(gui PROPERTIES
+            AUTOMOC ON
+            AUTOUIC ON
+            AUTOUIC_SEARCH_PATHS "${CMAKE_CURRENT_SOURCE_DIR}/ui/widerstandsnetzwerke")
+    target_link_libraries(gui PUBLIC Qt6::Widgets)
+
+    add_executable(main_gui src/widerstandsnetzwerke/gui/main_gui.cpp
+                            assets/resources.qrc)
+    set_target_properties(main_gui PROPERTIES AUTORCC ON)
+    target_link_libraries(main_gui PRIVATE gui)
+else()
+    message(STATUS "Qt 6 Widgets nicht gefunden. Das Target main_gui ist nicht verfuegbar.")
+endif()
 
 add_custom_target(run_all
         COMMAND "$<TARGET_FILE:main_kontoverwaltung>"
@@ -128,7 +151,9 @@ add_custom_target(run_all
         COMMAND "$<TARGET_FILE:main_passive_bauteile>"
         COMMAND "$<TARGET_FILE:main_schaltungen>"
         COMMAND "$<TARGET_FILE:main_aktive_bauteile>"
+        COMMAND "$<TARGET_FILE:main_messungen>"
         DEPENDS main_kontoverwaltung main_CComplex main_funktionstemplates
                 main_passive_bauteile main_schaltungen main_aktive_bauteile
+                main_messungen
         VERBATIM
 )

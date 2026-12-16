@@ -9,6 +9,7 @@
 #include <chrono>
 #include <ctime>
 #include <string>
+#include <locale>
 
 
 namespace fs = std::filesystem;
@@ -26,7 +27,7 @@ using fs::exists, fs::is_directory,
 using cl::system_clock;
 using std::time_t, std::tm, std::localtime;
 using std::put_time;
-
+using std::locale;
 const path ROOT = OOP_PROJECT_ROOT;
 const path OUTPUT_MESSDATEN = ROOT / "output" / "messdaten";
 
@@ -154,6 +155,7 @@ ofstream Messung::erstelle_datei(const string &dateiname) {
 }
 
 void Messung::schreibe_messdaten(ofstream &datei) {
+    datei.imbue(locale::classic());
     datei << "Zeit[s],Spannung[V],Strom[A]\n";
     for (auto i = 0 ; i < zeit.size(); i++) {
         datei << zeit[i] << "," << spannung[i] << "," << strom[i] << "\n";
@@ -172,3 +174,4 @@ string Messung::exportiere_csv() {
 
     return dateiname;
 }
+

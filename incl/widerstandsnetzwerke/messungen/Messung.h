@@ -10,6 +10,7 @@
 #include <string>
 
 
+
 namespace fs = std::filesystem;
 
 using std::vector, std::tuple;
@@ -18,7 +19,6 @@ using fs::path;
 using std::string;
 
 class Messung {
-
 private:
     double sampling_rate;
     int anzahl_samples;
