@@ -1,14 +1,19 @@
-#include <iostream>
+
 #include "temperaturdifferenzsensor/ThermometerObserver/ctemperaturfuehler.h"
-#include "temperaturdifferenzsensor/ThermometerObserver//calarm.h"
-#include "temperaturdifferenzsensor/ThermometerObserver//canzeige.h"
+#include "temperaturdifferenzsensor/ThermometerObserver/canzeige.h"
+#include "temperaturdifferenzsensor/ThermometerObserver/CDifferenzalarm.h"
 
 int main()
 {
-    CTemperaturfuehler f;
-    CAnzeige ac(&f),af(&f,CAnzeige::Fahrenheit);
-    CAlarm a(&f,20.0);
+    CTemperaturfuehler f1, f2;
+    CAnzeige ac(&f1);
+    CAnzeige ac2(&f2);
+    //CAlarm a(&f1,20.0);
+    CDifferenzalarm da(&f1, &f2, 20.0);
 
-    f.erhoeheTemperatur(5.7);
-    f.erhoeheTemperatur(200.9);
+    f1.erhoeheTemperatur(5.7);
+    f2.erhoeheTemperatur(5.7);
+    f1.erhoeheTemperatur(200.9);
+
+
 }

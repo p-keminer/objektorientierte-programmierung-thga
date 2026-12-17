@@ -164,9 +164,11 @@ if(TARGET Qt6::Widgets)
                 src/temperaturdifferenzsensor/ThermometerSaS/calarm.cpp
                 src/temperaturdifferenzsensor/ThermometerSaS/canzeige.cpp
                 src/temperaturdifferenzsensor/ThermometerSaS/ctemperaturfuehler.cpp
+                src/temperaturdifferenzsensor/ThermometerSaS/Cdifferenzalarm.cpp
                 incl/temperaturdifferenzsensor/ThermometerSaS/calarm.h
                 incl/temperaturdifferenzsensor/ThermometerSaS/canzeige.h
-                incl/temperaturdifferenzsensor/ThermometerSaS/ctemperaturfuehler.h)
+                incl/temperaturdifferenzsensor/ThermometerSaS/ctemperaturfuehler.h
+                incl//temperaturdifferenzsensor/ThermometerSaS/Cdifferenzalarm.h)
     target_include_directories(thermometerSaS PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/incl")
     target_link_libraries(thermometerSaS PUBLIC Qt6::Core)
     set_target_properties(thermometerSaS PROPERTIES AUTOMOC ON)
@@ -186,11 +188,13 @@ add_library(thermometerObserver STATIC
         src/temperaturdifferenzsensor/ThermometerObserver/ctemperaturfuehler.cpp
         src/temperaturdifferenzsensor/ThermometerObserver/Beobachter.cpp
         src/temperaturdifferenzsensor/ThermometerObserver/Subjekt.cpp
+        src/temperaturdifferenzsensor/ThermometerObserver/CDifferenzalarm.cpp
         incl/temperaturdifferenzsensor/ThermometerObserver/calarm.h
         incl/temperaturdifferenzsensor/ThermometerObserver/canzeige.h
         incl/temperaturdifferenzsensor/ThermometerObserver/ctemperaturfuehler.h
         incl/temperaturdifferenzsensor/ThermometerObserver/Beobachter.h
-        incl/temperaturdifferenzsensor/ThermometerObserver/Subjekt.h)
+        incl/temperaturdifferenzsensor/ThermometerObserver/Subjekt.h
+        incl/temperaturdifferenzsensor/ThermometerObserver/CDifferenzalarm.h)
 target_include_directories(thermometerObserver PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/incl")
 
 add_executable(main_thermometerObserver src/temperaturdifferenzsensor/ThermometerObserver/main.cpp)

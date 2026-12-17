@@ -1,7 +1,6 @@
 #include "temperaturdifferenzsensor/ThermometerSaS/calarm.h"
 
 #include <iostream>
-#include <iomanip>
 #include <qobjectdefs.h>
 
 using namespace std;

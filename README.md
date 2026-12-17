@@ -127,12 +127,14 @@ OOP/
 │       │   ├── Beobachter.cpp
 │       │   ├── calarm.cpp
 │       │   ├── canzeige.cpp
+│       │   ├── CDifferenzalarm.cpp
 │       │   ├── ctemperaturfuehler.cpp
 │       │   ├── main.cpp
 │       │   └── Subjekt.cpp
 │       └── ThermometerSaS/
 │           ├── calarm.cpp
 │           ├── canzeige.cpp
+│           ├── Cdifferenzalarm.cpp
 │           ├── ctemperaturfuehler.cpp
 │           └── main.cpp
 ├── incl/
@@ -176,11 +178,13 @@ OOP/
 │       │   ├── Beobachter.h
 │       │   ├── calarm.h
 │       │   ├── canzeige.h
+│       │   ├── CDifferenzalarm.h
 │       │   ├── ctemperaturfuehler.h
 │       │   └── Subjekt.h
 │       └── ThermometerSaS/
 │           ├── calarm.h
 │           ├── canzeige.h
+│           ├── Cdifferenzalarm.h
 │           └── ctemperaturfuehler.h
 ├── tests/
 │   ├── kontoverwaltung/
